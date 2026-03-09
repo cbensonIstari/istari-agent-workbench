@@ -44,6 +44,8 @@ import {
   LinkIcon,
   ArrowBendUpRightIcon,
   ProhibitIcon,
+  BookOpenIcon,
+  SquaresFourIcon,
 } from '@phosphor-icons/react';
 import { useDiffViewStore } from '@/shared/stores/useDiffViewStore';
 import {
@@ -705,6 +707,49 @@ export const Actions = {
           RIGHT_MAIN_PANEL_MODES.PREVIEW,
           ctx.currentWorkspaceId ?? undefined
         );
+    },
+  },
+
+  ToggleViewerMode: {
+    id: 'toggle-viewer-mode',
+    label: 'Toggle Viewer Panel',
+    icon: BookOpenIcon,
+    shortcut: 'V V',
+    requiresTarget: ActionTargetType.NONE,
+    isVisible: (ctx) =>
+      !ctx.isCreateMode &&
+      ctx.layoutMode === 'workspaces' &&
+      !ctx.isWorkbenchMode,
+    isActive: (ctx) =>
+      ctx.rightMainPanelMode === RIGHT_MAIN_PANEL_MODES.VIEWER,
+    isEnabled: (ctx) => !ctx.isCreateMode,
+    getLabel: (ctx) =>
+      ctx.rightMainPanelMode === RIGHT_MAIN_PANEL_MODES.VIEWER
+        ? 'Hide Viewer Panel'
+        : 'Show Viewer Panel',
+    execute: (ctx) => {
+      useUiPreferencesStore
+        .getState()
+        .toggleRightMainPanelMode(
+          RIGHT_MAIN_PANEL_MODES.VIEWER,
+          ctx.currentWorkspaceId ?? undefined
+        );
+    },
+  },
+
+  ToggleWorkbenchMode: {
+    id: 'toggle-workbench-mode',
+    label: 'Workbench',
+    icon: SquaresFourIcon,
+    shortcut: 'V W',
+    requiresTarget: ActionTargetType.NONE,
+    isVisible: (ctx) => ctx.layoutMode === 'workspaces',
+    isActive: (ctx) => ctx.isWorkbenchMode,
+    isEnabled: (ctx) => !ctx.isCreateMode,
+    getLabel: (ctx) =>
+      ctx.isWorkbenchMode ? 'Exit Workbench' : 'Workbench Mode',
+    execute: () => {
+      useUiPreferencesStore.getState().toggleWorkbenchMode();
     },
   },
 
@@ -1536,11 +1581,14 @@ export const NavbarActionGroups = {
     Actions.ToggleDiffViewMode,
     Actions.ToggleAllDiffs,
     NavbarDivider,
+    Actions.ToggleWorkbenchMode,
+    NavbarDivider,
     Actions.ToggleLeftSidebar,
     Actions.ToggleLeftMainPanel,
     Actions.ToggleChangesMode,
     Actions.ToggleLogsMode,
     Actions.TogglePreviewMode,
+    Actions.ToggleViewerMode,
     Actions.ToggleRightSidebar,
     NavbarDivider,
     Actions.OpenCommandBar,

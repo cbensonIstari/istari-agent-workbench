@@ -46,8 +46,8 @@ export function MigratePage() {
 
   const logoSrc =
     resolveTheme(theme) === 'dark'
-      ? '/vibe-kanban-logo-dark.svg'
-      : '/vibe-kanban-logo.svg';
+      ? '/istari-logo.svg'
+      : '/istari-logo.svg';
 
   return (
     <div className="h-full overflow-auto bg-primary">

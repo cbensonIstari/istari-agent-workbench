@@ -1,5 +1,6 @@
 // vite.config.ts
-import { sentryVitePlugin } from "@sentry/vite-plugin";
+// Sentry removed for Istari Agent Studio
+// import { sentryVitePlugin } from "@sentry/vite-plugin";
 import { createLogger, defineConfig, Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
@@ -108,7 +109,6 @@ export default defineConfig({
         ],
       },
     }),
-    sentryVitePlugin({ org: 'bloop-ai', project: 'vibe-kanban' }),
     executorSchemasPlugin(),
   ],
   resolve: {
@@ -128,6 +128,7 @@ export default defineConfig({
     ],
   },
   server: {
+    host: '0.0.0.0',
     port: parseInt(process.env.FRONTEND_PORT || '3000'),
     proxy: {
       '/api': {

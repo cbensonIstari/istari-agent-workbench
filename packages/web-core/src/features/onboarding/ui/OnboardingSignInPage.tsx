@@ -96,8 +96,8 @@ export function OnboardingSignInPage() {
 
   const logoSrc =
     resolveTheme(theme) === 'dark'
-      ? '/vibe-kanban-logo-dark.svg'
-      : '/vibe-kanban-logo.svg';
+      ? '/istari-logo.svg'
+      : '/istari-logo.svg';
 
   const isLoggedIn = loginStatus?.status === 'loggedin';
 

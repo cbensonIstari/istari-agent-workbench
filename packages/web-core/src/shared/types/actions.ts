@@ -111,6 +111,7 @@ export interface ActionVisibilityContext {
   isLeftMainPanelVisible: boolean;
   isRightSidebarVisible: boolean;
   isCreateMode: boolean;
+  isWorkbenchMode: boolean;
 
   // Workspace state
   hasWorkspace: boolean;

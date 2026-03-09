@@ -60,6 +60,7 @@ import { useActionVisibilityContext } from '@/shared/hooks/useActionVisibilityCo
 import { PrCommentsDialog } from '@/shared/dialogs/tasks/PrCommentsDialog';
 import type { NormalizedComment } from '@vibe/ui/components/pr-comment-node';
 import { useAppNavigation } from '@/shared/hooks/useAppNavigation';
+import { useChatInjectionStore } from '@/shared/stores/useChatInjectionStore';
 
 /** Compute execution status from boolean flags */
 function computeExecutionStatus(params: {
@@ -392,6 +393,16 @@ export function SessionChatBoxContainer(props: SessionChatBoxContainerProps) {
     handleInsertMarkdown,
     clearPendingComponentMarkdown,
   ]);
+
+  // Istari file browser injection — "Chat with this System" button writes here
+  const pendingChatInjection = useChatInjectionStore((s) => s.pending);
+  const clearChatInjection = useChatInjectionStore((s) => s.clearPending);
+  useEffect(() => {
+    if (pendingChatInjection) {
+      handleInsertMarkdown(pendingChatInjection);
+      clearChatInjection();
+    }
+  }, [pendingChatInjection, handleInsertMarkdown, clearChatInjection]);
 
   const { uploadFiles, localImages, clearUploadedImages } =
     useSessionAttachments(workspaceId, sessionId, handleInsertMarkdown);

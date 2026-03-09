@@ -44,6 +44,16 @@
       "stdio"
     ]
   },
+  "istari_registry": {
+    "command": "node",
+    "args": [
+      "/Users/chrisMBA/Documents/Coding/Chat_in_the_UI_playaround_7March/vibe-kanban/scripts/istari-mcp-server.js"
+    ],
+    "env": {
+      "ISTARI_REGISTRY_URL": "https://fileservice-v2.demo.istari.app",
+      "ISTARI_REGISTRY_AUTH_TOKEN": "YOUR_PAT_HERE"
+    }
+  },
   "meta": {
     "vibe_kanban": {
       "name": "Vibe Kanban",
@@ -80,6 +90,12 @@
       "description": "Launch and manage multiple dev servers in parallel with automatic port allocation",
       "url": "https://github.com/BloopAI/dev-manager-mcp",
       "icon": "mcp/dev_manager_logo.svg"
+    },
+    "istari_registry": {
+      "name": "Istari Digital Registry",
+      "description": "Browse and query engineering systems, CAD models, SysML files, and simulation artifacts from the Istari digital thread registry",
+      "url": "https://docs.istaridigital.com/developers/SDK/setup",
+      "icon": "mcp/istari_logo.svg"
     }
   }
 }

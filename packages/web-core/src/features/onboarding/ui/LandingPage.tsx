@@ -108,18 +108,13 @@ DiscordIcon.displayName = 'DiscordIcon';
 
 const SOCIAL_LINKS = [
   {
-    label: 'Discord',
-    href: 'https://discord.gg/AC4nwVtJM3',
-    icon: DiscordIcon,
-  },
-  {
-    label: 'GitHub',
-    href: 'https://github.com/BloopAI/vibe-kanban',
+    label: 'Istari',
+    href: 'https://www.istaridigital.com',
     icon: GithubLogoIcon,
   },
   {
     label: 'Docs',
-    href: 'https://www.vibekanban.com/docs',
+    href: 'https://docs.istari.app',
     icon: BookOpenIcon,
   },
 ];
@@ -176,8 +171,8 @@ export function LandingPage() {
 
   const logoSrc =
     resolveTheme(theme) === 'dark'
-      ? '/vibe-kanban-logo-dark.svg'
-      : '/vibe-kanban-logo.svg';
+      ? '/istari-logo.svg'
+      : '/istari-logo.svg';
 
   useEffect(() => {
     if (!config || initialized) return;
@@ -356,7 +351,7 @@ export function LandingPage() {
                 />
                 <div className="space-y-half text-sm text-normal">
                   <p>
-                    Vibe Kanban runs AI coding agents with{' '}
+                    Istari Agent Studio runs AI coding agents with{' '}
                     <code>--dangerously-skip-permissions</code> /{' '}
                     <code>--yolo</code> by default.
                   </p>
@@ -364,7 +359,7 @@ export function LandingPage() {
                     Always review what agents are doing and keep backups of
                     important work. Learn more at{' '}
                     <a
-                      href="https://www.vibekanban.com/docs/getting-started#safety-notice"
+                      href="https://www.istaridigital.com/docs/safety"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-brand hover:underline"

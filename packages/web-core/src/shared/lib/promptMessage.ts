@@ -1,3 +1,8 @@
+import {
+  useClassificationStore,
+  CLASSIFICATION_CONFIG,
+} from '@/shared/stores/useClassificationStore';
+
 function isSlashCommandPrompt(prompt: string): boolean {
   const trimmed = prompt.trimStart();
   if (!trimmed.startsWith('/')) return false;
@@ -15,12 +20,16 @@ export function buildAgentPrompt(
   const trimmed = rawUserMessage.trim();
   const isSlashCommand = !!trimmed && isSlashCommandPrompt(trimmed);
 
+  // Inject classification level prefix into every non-slash-command prompt
+  const { level } = useClassificationStore.getState();
+  const classificationPrefix = CLASSIFICATION_CONFIG[level].promptPrefix;
+
   const parts = isSlashCommand
     ? [trimmed]
-    : [...contextParts, rawUserMessage].filter(Boolean);
+    : [classificationPrefix, ...contextParts, rawUserMessage].filter(Boolean);
 
   return {
-    prompt: parts.join('\n\n'),
+    prompt: parts.join('\n\n---\n\n'),
     isSlashCommand,
   };
 }

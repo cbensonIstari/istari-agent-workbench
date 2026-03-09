@@ -45,6 +45,7 @@ import {
 } from 'shared/remote-types';
 import { WorkspacesSidebarContainer } from '@/pages/workspaces/WorkspacesSidebarContainer';
 import { WorkspacesSidebarReopenTag } from '@vibe/ui/components/WorkspacesSidebar';
+import { ClassificationBanner } from '@/shared/components/ClassificationBanner';
 
 export function SharedAppLayout() {
   const appNavigation = useAppNavigation();
@@ -444,6 +445,7 @@ export function SharedAppLayout() {
           </div>
         </MobileDrawer>
         <div className="flex flex-col flex-1 min-w-0 overflow-hidden">
+          <ClassificationBanner />
           <NavbarContainer
             mobileMode={isMobile}
             onCreateOrg={handleCreateOrg}

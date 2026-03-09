@@ -15,6 +15,13 @@ import { create, useModal } from '@ebay/nice-modal-react';
 import { useOrganizationMutations } from '@/shared/hooks/useOrganizationMutations';
 import { useTranslation } from 'react-i18next';
 import { defineModal, type NoProps } from '@/shared/lib/modals';
+import {
+  useClassificationStore,
+  CLASSIFICATION_CONFIG,
+  CLASSIFICATION_LEVELS,
+  type ClassificationLevel,
+} from '@/shared/stores/useClassificationStore';
+import { LockSimpleIcon } from '@phosphor-icons/react';
 
 export type CreateOrganizationResult = {
   action: 'created' | 'canceled';
@@ -29,8 +36,16 @@ const CreateOrganizationDialogImpl = create<NoProps>(() => {
   const [isManualSlug, setIsManualSlug] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  // Classification state — pre-populate from global store
+  const { level: globalLevel, setLevel: setGlobalLevel } =
+    useClassificationStore();
+  const [classification, setClassification] =
+    useState<ClassificationLevel>(globalLevel);
+
   const { createOrganization } = useOrganizationMutations({
     onCreateSuccess: (result) => {
+      // Persist the chosen classification level globally
+      setGlobalLevel(classification);
       modal.resolve({
         action: 'created',
         organizationId: result.organization.id,
@@ -51,8 +66,9 @@ const CreateOrganizationDialogImpl = create<NoProps>(() => {
       setSlug('');
       setIsManualSlug(false);
       setError(null);
+      setClassification(globalLevel);
     }
-  }, [modal.visible]);
+  }, [modal.visible, globalLevel]);
 
   // Auto-generate slug from name if not manually edited
   useEffect(() => {
@@ -129,6 +145,8 @@ const CreateOrganizationDialogImpl = create<NoProps>(() => {
     setError(null);
   };
 
+  const selectedClassConfig = CLASSIFICATION_CONFIG[classification];
+
   return (
     <Dialog open={modal.visible} onOpenChange={handleOpenChange}>
       <DialogContent className="sm:max-w-md">
@@ -166,6 +184,43 @@ const CreateOrganizationDialogImpl = create<NoProps>(() => {
             />
             <p className="text-xs text-muted-foreground">
               {t('createDialog.slugHelper')}
+            </p>
+          </div>
+
+          {/* Classification level selector */}
+          <div className="space-y-2">
+            <Label className="flex items-center gap-1.5">
+              <LockSimpleIcon className="h-3.5 w-3.5" weight="fill" />
+              Classification Level
+            </Label>
+            <div className="flex gap-2">
+              {CLASSIFICATION_LEVELS.map((lvl: ClassificationLevel) => {
+                const c = CLASSIFICATION_CONFIG[lvl];
+                const isSelected = lvl === classification;
+                return (
+                  <button
+                    key={lvl}
+                    type="button"
+                    onClick={() => setClassification(lvl)}
+                    disabled={createOrganization.isPending}
+                    className="flex-1 py-1.5 px-2 rounded text-[10px] font-bold tracking-wider uppercase transition-all border-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                    style={{
+                      backgroundColor: isSelected
+                        ? c.bgColor
+                        : 'transparent',
+                      color: isSelected ? c.textColor : c.bgColor,
+                      borderColor: c.bgColor,
+                      opacity: isSelected ? 1 : 0.6,
+                    }}
+                  >
+                    {c.shortLabel}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="text-xs text-muted-foreground">
+              {selectedClassConfig.label} — sets the default classification for
+              this organization's sessions and agent prompts.
             </p>
           </div>
 

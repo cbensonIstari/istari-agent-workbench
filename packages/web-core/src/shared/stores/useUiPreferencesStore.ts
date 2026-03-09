@@ -7,6 +7,7 @@ export const RIGHT_MAIN_PANEL_MODES = {
   CHANGES: 'changes',
   LOGS: 'logs',
   PREVIEW: 'preview',
+  VIEWER: 'viewer',
 } as const;
 
 export type RightMainPanelMode =
@@ -245,6 +246,14 @@ export const PERSIST_KEYS = {
   terminalSection: 'terminal-section',
   // Notes panel section
   notesSection: 'notes-section',
+  // Istari file registry panel section
+  istariFilesSection: 'istari-files-section',
+  // Istari file preview panels
+  istariMarkdownSection: 'istari-markdown-section',
+  istariNotebookSection: 'istari-notebook-section',
+  // Istari Workbench panel sizes
+  workbenchLeftPanel: 'workbench-left-panel',
+  workbenchRightPanel: 'workbench-right-panel',
   // GitHub comments toggle
   showGitHubComments: 'show-github-comments',
   // Panel sizes
@@ -276,6 +285,11 @@ export type PersistKey =
   | typeof PERSIST_KEYS.devServerSection
   | typeof PERSIST_KEYS.terminalSection
   | typeof PERSIST_KEYS.notesSection
+  | typeof PERSIST_KEYS.istariFilesSection
+  | typeof PERSIST_KEYS.istariMarkdownSection
+  | typeof PERSIST_KEYS.istariNotebookSection
+  | typeof PERSIST_KEYS.workbenchLeftPanel
+  | typeof PERSIST_KEYS.workbenchRightPanel
   | typeof PERSIST_KEYS.showGitHubComments
   | typeof PERSIST_KEYS.rightMainPanel
   | typeof PERSIST_KEYS.rightPanelprocesses
@@ -312,6 +326,8 @@ type State = {
   isRightSidebarVisible: boolean;
   isTerminalVisible: boolean;
   previewRefreshKey: number;
+  // Istari Workbench mode (4-panel layout: files | chat | viewer | agents)
+  isWorkbenchMode: boolean;
   // Note: Kanban issue panel state (selectedKanbanIssueId, createMode, etc.)
   // is derived from URL via app navigation route state
 
@@ -358,6 +374,7 @@ type State = {
   // Layout actions
   setLayoutMode: (mode: LayoutMode) => void;
   toggleLayoutMode: () => void;
+  toggleWorkbenchMode: () => void;
   toggleLeftSidebar: () => void;
   toggleLeftMainPanel: (workspaceId?: string) => void;
   toggleRightSidebar: () => void;
@@ -444,6 +461,8 @@ export const useUiPreferencesStore = create<State>()((set, get) => ({
   isRightSidebarVisible: true,
   isTerminalVisible: true,
   previewRefreshKey: 0,
+  // Istari Workbench mode — on by default for this fork
+  isWorkbenchMode: true,
 
   // Workspace-specific panel state
   workspacePanelStates: {},
@@ -502,6 +521,8 @@ export const useUiPreferencesStore = create<State>()((set, get) => ({
     set((s) => ({
       layoutMode: s.layoutMode === 'workspaces' ? 'kanban' : 'workspaces',
     })),
+  toggleWorkbenchMode: () =>
+    set((s) => ({ isWorkbenchMode: !s.isWorkbenchMode })),
   toggleLeftSidebar: () =>
     set((s) => ({ isLeftSidebarVisible: !s.isLeftSidebarVisible })),
 

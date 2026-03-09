@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 21 21"
+     preserveAspectRatio="xMidYMid meet"
+     xml:space="preserve">
+  <style type="text/css">
+    .st0{fill:oklch(0.282 0.091 267.935);}
+    @media (prefers-color-scheme: dark) {
+      .st0{fill:white;}
+    }
+  </style>
+  <path class="st0" d="M19.97,10.48C19.73,15.77,15.36,20.03,10,20.03C4.63,20.03,0.26,15.76,0.03,10.47l0.04,0.02l7.2,0.69
+    l-2.43,3.4l0.65,0.65l3.4-2.43l0.69,4.14h0.93l0.69-4.14l3.4,2.43l0.65-0.65l-2.43-3.4L19.97,10.48z
+    M0.07,9.57l7.2-0.69l-2.43-3.4l0.65-0.65l3.4,2.43l0.69-4.14h0.93l0.69,4.14l3.4-2.43l0.65,0.65l-2.43,3.4l7.13,0.68
+    C19.73,4.26,15.36,0,10,0C4.63,0,0.26,4.27,0.03,9.56L0.07,9.57z"/>
+</svg>

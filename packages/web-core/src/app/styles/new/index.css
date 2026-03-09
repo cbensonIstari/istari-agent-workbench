@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100..700;1,100..700&family=Noto+Emoji:wght@300..700&family=Roboto:wght@500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Noto+Emoji:wght@300..700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -69,13 +69,13 @@
     );
     --bg-panel: var(--vscode-input-background, var(--_bg-panel-default));
 
-    /* Accent (light) */
-    --brand: 25 82% 54%;
-    --brand-hover: 25 75% 62%;
-    --brand-secondary: 25 82% 37%;
+    /* Accent (light) — Istari purple-blue palette */
+    --brand: 264 57% 52%;
+    --brand-hover: 264 50% 62%;
+    --brand-secondary: 264 57% 38%;
     --error: 0 59% 57%;
     --success: 117 38% 50%;
-    --merged: 271 81% 46%;
+    --merged: 186 80% 40%;
 
     /* Text on accent */
     --text-on-brand: 0 0% 100%;
@@ -447,6 +447,118 @@
 }
 
 @config '../../../../../local-web/tailwind.new.config.js';
+
+/* ─── Milkdown viewer overrides ─────────────────────────────────────────────── */
+/* Strip the Nord editor chrome; make it read-only and match app typography     */
+
+.milkdown-viewer .milkdown {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  outline: none !important;
+  font-family: var(--font-sans, 'Inter', system-ui) !important;
+  font-size: 13px !important;
+  color: var(--color-high, inherit) !important;
+  cursor: default !important;
+}
+
+/* Heading styles */
+.milkdown-viewer .milkdown h1,
+.milkdown-viewer .milkdown h2,
+.milkdown-viewer .milkdown h3,
+.milkdown-viewer .milkdown h4 {
+  color: var(--color-high, inherit);
+  margin-top: 1.25em;
+  margin-bottom: 0.5em;
+}
+
+/* Inline code */
+.milkdown-viewer .milkdown code:not(pre code) {
+  background: var(--color-secondary, rgba(0,0,0,0.08)) !important;
+  border-radius: 3px;
+  padding: 1px 5px;
+  font-family: var(--font-mono, 'Roboto Mono', monospace) !important;
+  font-size: 11px !important;
+}
+
+/* Code blocks */
+.milkdown-viewer .milkdown pre {
+  background: var(--color-secondary, rgba(0,0,0,0.06)) !important;
+  border: 1px solid var(--color-border, rgba(0,0,0,0.1)) !important;
+  border-radius: 6px;
+  padding: 12px 14px;
+  overflow-x: auto;
+}
+
+.milkdown-viewer .milkdown pre code {
+  background: transparent !important;
+  padding: 0 !important;
+  font-size: 11px !important;
+  font-family: var(--font-mono, 'Roboto Mono', monospace) !important;
+}
+
+/* Blockquote */
+.milkdown-viewer .milkdown blockquote {
+  border-left: 3px solid var(--color-brand, #7c5cbf);
+  margin-left: 0;
+  padding-left: 12px;
+  color: var(--color-low, inherit);
+  font-style: italic;
+}
+
+/* Links */
+.milkdown-viewer .milkdown a {
+  color: var(--color-brand, #7c5cbf);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Tables */
+.milkdown-viewer .milkdown table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+}
+
+.milkdown-viewer .milkdown th,
+.milkdown-viewer .milkdown td {
+  border: 1px solid var(--color-border, rgba(0,0,0,0.12));
+  padding: 6px 10px;
+  text-align: left;
+}
+
+.milkdown-viewer .milkdown th {
+  background: var(--color-secondary, rgba(0,0,0,0.05));
+  font-weight: 600;
+}
+
+/* Lists */
+.milkdown-viewer .milkdown ul,
+.milkdown-viewer .milkdown ol {
+  padding-left: 1.5em;
+}
+
+.milkdown-viewer .milkdown li {
+  margin: 2px 0;
+}
+
+/* HR */
+.milkdown-viewer .milkdown hr {
+  border: none;
+  border-top: 1px solid var(--color-border, rgba(0,0,0,0.1));
+  margin: 1.5em 0;
+}
+
+/* Mermaid diagram wrapper */
+.mermaid-diagram svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Hide ProseMirror cursor and selection caret in read-only mode */
+.milkdown-viewer .ProseMirror-focused { outline: none !important; }
+.milkdown-viewer .ProseMirror { caret-color: transparent !important; }
 
 /* Hide Virtuoso Message List license watermark warning (scoped to virtuoso wrappers only) */
 .virtuoso-license-wrapper

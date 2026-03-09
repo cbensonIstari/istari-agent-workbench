@@ -97,6 +97,7 @@ export function useActionVisibilityContext(
   const { isAttemptRunningVisible } = useExecutionProcessesContext();
   const { logsPanelContent } = useLogsPanel();
   const { isSignedIn } = useAuth();
+  const isWorkbenchMode = useUiPreferencesStore((s) => s.isWorkbenchMode);
 
   return useMemo(() => {
     // Compute isAllDiffsExpanded
@@ -132,6 +133,7 @@ export function useActionVisibilityContext(
       isLeftMainPanelVisible: panelState.isLeftMainPanelVisible,
       isRightSidebarVisible: panelState.isRightSidebarVisible,
       isCreateMode,
+      isWorkbenchMode,
       hasWorkspace: !!workspace,
       workspaceArchived: workspace?.archived ?? false,
       hasDiffs: diffPaths.length > 0,
@@ -174,5 +176,6 @@ export function useActionVisibilityContext(
     hasSelectedKanbanIssueParent,
     kanbanCreateMode,
     isSignedIn,
+    isWorkbenchMode,
   ]);
 }

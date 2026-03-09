@@ -5,6 +5,10 @@ import { PreviewControlsContainer } from './PreviewControlsContainer';
 import { GitPanelContainer } from './GitPanelContainer';
 import { TerminalPanelContainer } from '@/shared/components/TerminalPanelContainer';
 import { WorkspaceNotesContainer } from './WorkspaceNotesContainer';
+import { IstariFileBrowserPanel } from './IstariFileBrowserPanel';
+import { IstariMarkdownViewerPanel } from './IstariMarkdownViewerPanel';
+import { IstariNotebookViewerPanel } from './IstariNotebookViewerPanel';
+import { useIstariFilePreviewStore } from '@/shared/stores/useIstariFilePreviewStore';
 import { useChangesView } from '@/shared/hooks/useChangesView';
 import { useWorkspaceContext } from '@/shared/hooks/useWorkspaceContext';
 import { ArrowsOutSimpleIcon } from '@phosphor-icons/react';
@@ -75,6 +79,20 @@ export function RightSidebar({
     PERSIST_KEYS.notesSection,
     false
   );
+  const [istariFilesExpanded] = usePersistedExpanded(
+    PERSIST_KEYS.istariFilesSection,
+    true
+  );
+  const [istariMarkdownExpanded] = usePersistedExpanded(
+    PERSIST_KEYS.istariMarkdownSection,
+    true
+  );
+  const [istariNotebookExpanded] = usePersistedExpanded(
+    PERSIST_KEYS.istariNotebookSection,
+    true
+  );
+
+  const previewFile = useIstariFilePreviewStore((s) => s.previewFile);
 
   const hasUpperContent =
     rightMainPanelMode === RIGHT_MAIN_PANEL_MODES.CHANGES ||
@@ -124,6 +142,30 @@ export function RightSidebar({
         visible: true,
         expanded: notesExpanded,
         content: <WorkspaceNotesContainer />,
+        actions: [],
+      },
+      {
+        title: 'Snapshot Files',
+        persistKey: PERSIST_KEYS.istariFilesSection,
+        visible: true,
+        expanded: istariFilesExpanded,
+        content: <IstariFileBrowserPanel />,
+        actions: [],
+      },
+      {
+        title: previewFile?.name ?? 'Document Preview',
+        persistKey: PERSIST_KEYS.istariMarkdownSection,
+        visible: previewFile?.ext === 'md',
+        expanded: istariMarkdownExpanded,
+        content: <IstariMarkdownViewerPanel />,
+        actions: [],
+      },
+      {
+        title: previewFile?.name ?? 'Notebook Preview',
+        persistKey: PERSIST_KEYS.istariNotebookSection,
+        visible: previewFile?.ext === 'ipynb',
+        expanded: istariNotebookExpanded,
+        content: <IstariNotebookViewerPanel />,
         actions: [],
       },
     ];
@@ -191,23 +233,39 @@ export function RightSidebar({
       <div className="divide-y border-b">
         {sections
           .filter((section) => section.visible)
-          .map((section) => (
-            <div
-              key={section.persistKey}
-              className="max-h-[max(50vh,400px)] flex flex-col overflow-hidden"
-            >
-              <CollapsibleSectionHeader
-                title={section.title}
-                persistKey={section.persistKey}
-                defaultExpanded={section.expanded}
-                actions={section.actions}
+          .map((section) => {
+            // Preview panels need more vertical room
+            const isPreviewSection =
+              section.persistKey === PERSIST_KEYS.istariMarkdownSection ||
+              section.persistKey === PERSIST_KEYS.istariNotebookSection;
+            return (
+              <div
+                key={section.persistKey}
+                className={
+                  isPreviewSection
+                    ? 'max-h-[max(75vh,600px)] flex flex-col overflow-hidden'
+                    : 'max-h-[max(50vh,400px)] flex flex-col overflow-hidden'
+                }
               >
-                <div className="flex flex-1 border-t min-h-[200px] w-full overflow-auto">
-                  {section.content}
-                </div>
-              </CollapsibleSectionHeader>
-            </div>
-          ))}
+                <CollapsibleSectionHeader
+                  title={section.title}
+                  persistKey={section.persistKey}
+                  defaultExpanded={section.expanded}
+                  actions={section.actions}
+                >
+                  <div
+                    className={
+                      isPreviewSection
+                        ? 'flex flex-1 border-t min-h-[400px] w-full overflow-auto'
+                        : 'flex flex-1 border-t min-h-[200px] w-full overflow-auto'
+                    }
+                  >
+                    {section.content}
+                  </div>
+                </CollapsibleSectionHeader>
+              </div>
+            );
+          })}
       </div>
     </div>
   );

@@ -1,162 +1,193 @@
-<p align="center">
-  <a href="https://vibekanban.com">
-    <picture>
-      <source srcset="packages/public/vibe-kanban-logo-dark.svg" media="(prefers-color-scheme: dark)">
-      <source srcset="packages/public/vibe-kanban-logo.svg" media="(prefers-color-scheme: light)">
-      <img src="packages/public/vibe-kanban-logo.svg" alt="Vibe Kanban Logo">
-    </picture>
-  </a>
-</p>
+# Istari Agent Workbench
 
-<p align="center">Get 10X more out of Claude Code, Gemini CLI, Codex, Amp and other coding agents...</p>
-<p align="center">
-  <a href="https://www.npmjs.com/package/vibe-kanban"><img alt="npm" src="https://img.shields.io/npm/v/vibe-kanban?style=flat-square" /></a>
-  <a href="https://github.com/BloopAI/vibe-kanban/blob/main/.github/workflows/publish.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/BloopAI/vibe-kanban/.github%2Fworkflows%2Fpublish.yml" /></a>
-  <a href="https://deepwiki.com/BloopAI/vibe-kanban"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a>
-</p>
+> A custom fork of [vibe-kanban](https://github.com/BloopAI/vibe-kanban) tailored for the **Istari** defence-engineering platform — combining AI coding agents, a digital-thread file browser, document/notebook viewing, and MCP server orchestration in a single workbench interface.
 
-<h1 align="center">
-  <a href="https://jobs.polymer.co/vibe-kanban?source=github"><strong>We're hiring!</strong></a>
-</h1>
+---
 
-![](packages/public/vibe-kanban-screenshot-overview.png)
+## What is this?
 
-## Overview
+Istari builds a **digital thread** for complex engineered systems: every CAD model, SysML diagram, simulation result, and requirements doc lives in one traceable registry. The hard part has always been *doing things* with that data — exploring artefacts, understanding context, and steering autonomous agents toward the right answer.
 
-In a world where software engineers spend most of their time planning and reviewing coding agents, the most impactful way to ship more is to get faster at planning and review.
+**Istari Agent Workbench** solves that by embedding a full AI-agent task runner (vibe-kanban) directly beside the file browser, document viewer, and notebook renderer that engineers already use. The result is a three-column layout where:
 
-Vibe Kanban is built for this. Use kanban issues to plan work, either privately or with your team. When you're ready to begin, create workspaces where coding agents can execute.
+- **Left panel** — browse the Istari digital registry (folders, files, metadata)
+- **Centre panel** — chat with an AI coding agent (Claude Code, Codex, AMP, etc.)
+- **Right panel** — view the artefact the agent is working on (markdown, Jupyter notebooks) *or* manage your agent pool / MCP servers
 
-- **Plan with kanban issues** — create, prioritise, and assign issues on a kanban board
-- **Run coding agents in workspaces** — each workspace gives an agent a branch, a terminal, and a dev server
-- **Review diffs and leave inline comments** — send feedback directly to the agent without leaving the UI
-- **Preview your app** — built-in browser with devtools, inspect mode, and device emulation
-- **Switch between 10+ coding agents** — Claude Code, Codex, Gemini CLI, GitHub Copilot, Amp, Cursor, OpenCode, Droid, CCR, and Qwen Code
-- **Create pull requests and merge** — open PRs with AI-generated descriptions, review on GitHub, and merge
+Engineers can click a file, immediately see it rendered, and ask an agent to explain it, transform it, or generate downstream artefacts — all without leaving the workbench.
 
-![](packages/public/vibe-kanban-screenshot-workspace.png)
+---
 
-One command. Describe the work, review the diff, ship it.
+## Screenshot
 
-```bash
-npx vibe-kanban
+```
+┌────────────────────────────────────────────────────────────────────────────┐
+│  ⬛ ISTARI AGENT WORKBENCH                               [Standard view ↗] │
+├──────────────────┬──────────────────────────────┬───────────────────────────┤
+│  📁 Files        │   💬 Chat                    │  📄 Document  🤖 Agents  │
+│                  │                              │                           │
+│  > systems/      │  ┌──────────────────────┐   │  # README.md              │
+│    ├─ README.md  │  │ Explain the MBSE     │   │                           │
+│    ├─ model.sysml│  │ model constraints in │   │  This project uses SysML  │
+│    └─ sim/       │  │ this SysML file      │   │  to define...             │
+│  > notebooks/    │  └──────────────────────┘   │                           │
+│    └─ analysis.  │                              │  [Python notebook cells   │
+│       ipynb      │  Claude Code ✦ Recommended   │   rendered inline]        │
+│                  │  [Send ↵]                    │                           │
+└──────────────────┴──────────────────────────────┴───────────────────────────┘
 ```
 
+---
 
-## Installation
+## Features
 
-Make sure you have authenticated with your favourite coding agent. A full list of supported coding agents can be found in the [docs](https://vibekanban.com/docs/supported-coding-agents). Then in your terminal run:
+### Five views in one interface
+| View | What it shows |
+|------|---------------|
+| **File Browser** | Istari digital-thread registry — folders, files, metadata pulled from the MCP server |
+| **Chat** | Full vibe-kanban AI agent session — multi-turn conversation, diff view, task timeline |
+| **Document Viewer** | Renders README / Markdown files with syntax-highlighted code blocks (Milkdown) |
+| **Notebook Viewer** | Renders Jupyter `.ipynb` files — code cells, markdown cells, output blocks |
+| **Agents Panel** | Shows configured coding agents (Claude Code ✦ recommended), MCP server connections, and a slot for custom executors |
 
-```bash
-npx vibe-kanban
+### Istari brand identity
+- Purple-blue brand palette (replaces vibe-kanban orange)
+- Inter + Roboto Mono typography
+- Istari wordmark, compass icon, and favicon throughout
+- Classification banner (CUI / FOUO / UNCLASSIFIED) at top of every page
+
+### Agent-first defaults
+- **Claude Code** is the default and recommended executor
+- Workbench mode is on by default when you open any workspace
+- `V W` keyboard shortcut to toggle Workbench ↔ Standard view
+- Persisted panel sizes (survive page refresh via Zustand + localStorage)
+
+### MCP orchestration
+- **Istari Digital Registry** MCP server — reads engineering files, CAD metadata, SysML, and simulation artefacts from the Istari digital thread
+- Extendable: add Playwright (browser automation), Context7 (live docs), or any custom MCP server via the Agents panel
+- MCP servers configured in `crates/executors/default_mcp.json`
+
+---
+
+## Architecture
+
+```
+vibe-kanban (upstream)
+└── Istari customisations
+    ├── packages/public/
+    │   ├── istari-logo.svg              # Wordmark (light + dark)
+    │   ├── istari-icon.svg              # Compass icon
+    │   ├── favicon-istari.svg           # Browser tab icon
+    │   └── mcp/istari_logo.svg          # MCP server logo
+    │
+    ├── packages/web-core/src/
+    │   ├── pages/workspaces/
+    │   │   ├── WorkspacesLayout.tsx     # + isWorkbenchMode 3-column layout
+    │   │   ├── IstariAgentsPanel.tsx    # NEW — agents + MCP servers panel
+    │   │   ├── IstariFileBrowserPanel.tsx # NEW — registry file tree
+    │   │   ├── IstariFileViewerContainer.tsx # NEW — routes .md / .ipynb
+    │   │   ├── IstariMarkdownViewerPanel.tsx  # NEW — Milkdown renderer
+    │   │   └── IstariNotebookViewerPanel.tsx  # NEW — Jupyter renderer
+    │   │
+    │   ├── shared/
+    │   │   ├── stores/
+    │   │   │   ├── useUiPreferencesStore.ts   # + isWorkbenchMode state
+    │   │   │   ├── useIstariFilePreviewStore.ts # NEW — selected file state
+    │   │   │   └── useChatInjectionStore.ts   # NEW — inject files into chat
+    │   │   ├── actions/index.ts         # + ToggleWorkbenchMode action (V W)
+    │   │   ├── hooks/useActionVisibilityContext.ts # + isWorkbenchMode
+    │   │   ├── types/actions.ts         # + isWorkbenchMode field
+    │   │   └── components/ClassificationBanner.tsx # NEW — CUI/FOUO banner
+    │   │
+    │   ├── app/styles/new/index.css     # Istari purple brand + Inter font
+    │   └── i18n/locales/en/common.json  # "Istari Agent Workbench" strings
+    │
+    ├── packages/local-web/
+    │   ├── index.html                   # Title, favicon, meta
+    │   └── vite.config.ts               # Removed BloopAI Sentry
+    │
+    └── scripts/
+        └── istari-mcp-server.js         # NEW — Istari registry MCP server
 ```
 
-## Documentation
+### State management
+| Store | Purpose |
+|-------|---------|
+| `useUiPreferencesStore` | `isWorkbenchMode`, persisted pane sizes |
+| `useIstariFilePreviewStore` | Currently selected file from browser |
+| `useChatInjectionStore` | Queue messages / file references into the chat box |
 
-Head to the [website](https://vibekanban.com/docs) for the latest documentation and user guides.
+### How "workbench mode" works
+1. `isWorkbenchMode` defaults to `true` in `useUiPreferencesStore`
+2. `WorkspacesLayout` checks this flag first; if set, renders the 3-column `react-resizable-panels` layout instead of the standard vibe-kanban layout
+3. Clicking a file in `IstariFileBrowserPanel` sets `useIstariFilePreviewStore.previewFile`
+4. A `useEffect` in `WorkspacesLayout` detects the new file and flips the right panel to the **Document** tab
+5. `IstariFileViewerContainer` routes to the correct renderer based on file extension (`.md` → Milkdown, `.ipynb` → notebook renderer, others → raw text / coming soon)
 
-## Self-Hosting
+---
 
-Want to host your own Vibe Kanban Cloud instance? See our [self-hosting guide](https://vibekanban.com/docs/self-hosting/deploy-docker).
-
-## Support
-
-We use [GitHub Discussions](https://github.com/BloopAI/vibe-kanban/discussions) for feature requests. Please open a discussion to create a feature request. For bugs please open an issue on this repo.
-
-## Contributing
-
-We would prefer that ideas and changes are first raised with the core team via [GitHub Discussions](https://github.com/BloopAI/vibe-kanban/discussions) or [Discord](https://discord.gg/AC4nwVtJM3), where we can discuss implementation details and alignment with the existing roadmap. Please do not open PRs without first discussing your proposal with the team.
-
-## Development
+## Running locally
 
 ### Prerequisites
+- **Node ≥ 18** + **pnpm** (`npm install -g pnpm`)
+- **Rust nightly-2025-12-04** (`rustup toolchain install nightly-2025-12-04`)
 
-- [Rust](https://rustup.rs/) (latest stable)
-- [Node.js](https://nodejs.org/) (>=20)
-- [pnpm](https://pnpm.io/) (>=8)
-
-Additional development tools:
+### Install
 ```bash
-cargo install cargo-watch
-cargo install sqlx-cli
+git clone https://github.com/cbensonIstari/istari-agent-workbench
+cd istari-agent-workbench
+pnpm install
 ```
 
-Install dependencies:
+### Development (frontend only — no Rust required for UI iteration)
 ```bash
-pnpm i
+pnpm run local-web:dev
+# → http://localhost:3000
+```
+API calls gracefully fail until the backend starts (UI renders immediately).
+
+### Full stack (with Rust backend)
+```bash
+# Terminal 1 — Rust API server (first build: ~5-10 min)
+cargo run --bin server
+
+# Terminal 2 — Vite dev server
+pnpm run local-web:dev
 ```
 
-### Running the dev server
-
+### Production build
 ```bash
-pnpm run dev
-```
-
-This will start the backend and web app. A blank DB will be copied from the `dev_assets_seed` folder.
-
-### Building the web app
-
-To build just the web app:
-
-```bash
-cd packages/local-web
 pnpm run build
+cargo build --release
 ```
 
-### Build from source (macOS)
+---
 
-1. Run `./local-build.sh`
-2. Test with `cd npx-cli && node bin/cli.js`
+## The bigger idea
 
-### Environment Variables
+This prototype explores a pattern that will become increasingly important in complex engineering environments:
 
-The following environment variables can be configured at build time or runtime:
+**AI agents need context, and context lives in the digital thread.**
 
-| Variable | Type | Default | Description |
-|----------|------|---------|-------------|
-| `POSTHOG_API_KEY` | Build-time | Empty | PostHog analytics API key (disables analytics if empty) |
-| `POSTHOG_API_ENDPOINT` | Build-time | Empty | PostHog analytics endpoint (disables analytics if empty) |
-| `PORT` | Runtime | Auto-assign | **Production**: Server port. **Dev**: Frontend port (backend uses PORT+1) |
-| `BACKEND_PORT` | Runtime | `0` (auto-assign) | Backend server port (dev mode only, overrides PORT+1) |
-| `FRONTEND_PORT` | Runtime | `3000` | Frontend dev server port (dev mode only, overrides PORT) |
-| `HOST` | Runtime | `127.0.0.1` | Backend server host |
-| `MCP_HOST` | Runtime | Value of `HOST` | MCP server connection host (use `127.0.0.1` when `HOST=0.0.0.0` on Windows) |
-| `MCP_PORT` | Runtime | Value of `BACKEND_PORT` | MCP server connection port |
-| `DISABLE_WORKTREE_CLEANUP` | Runtime | Not set | Disable all git worktree cleanup including orphan and expired workspace cleanup (for debugging) |
-| `VK_ALLOWED_ORIGINS` | Runtime | Not set | Comma-separated list of origins that are allowed to make backend API requests (e.g., `https://my-vibekanban-frontend.com`) |
-| `VK_SHARED_API_BASE` | Runtime | Not set | Base URL for the remote/cloud API used by the local desktop app |
-| `VK_SHARED_RELAY_API_BASE` | Runtime | Not set | Base URL for the relay API used by tunnel-mode connections |
-| `VK_TUNNEL` | Runtime | Not set | Enable relay tunnel mode when set (requires relay API base URL) |
+Today, an engineer using Claude Code has to manually copy-paste file paths, paste snippets into the chat, and explain system architecture from scratch on every session. The Istari Agent Workbench collapses that gap: the agent can *see* the digital thread directly through the MCP server, the engineer can click any artefact to bring it into context, and the conversation history is scoped to the workspace.
 
-**Build-time variables** must be set when running `pnpm run build`. **Runtime variables** are read when the application starts.
+The MCP server architecture (`scripts/istari-mcp-server.js`) is intentionally thin today — it reads from a static registry fixture — but is designed to be swapped out for a live Istari API call that returns real CAD models, SysML requirements, and simulation telemetry.
 
-#### Self-Hosting with a Reverse Proxy or Custom Domain
+### What's next
+- [ ] Live Istari Registry MCP server (authenticated API, not fixture data)
+- [ ] File "inject into chat" button — single click to add any artefact as context
+- [ ] Diff view for AI-generated artefact changes (leverages existing vibe-kanban diff renderer)
+- [ ] Classification-aware filtering (only show artefacts at or below current clearance banner)
+- [ ] Agent chaining — hand off between Claude Code (reasoning) → Codex (fast codegen)
+- [ ] Persistent agent memory scoped to a workspace / programme
 
-When running Vibe Kanban behind a reverse proxy (e.g., nginx, Caddy, Traefik) or on a custom domain, you must set the `VK_ALLOWED_ORIGINS` environment variable. Without this, the browser's Origin header won't match the backend's expected host, and API requests will be rejected with a 403 Forbidden error.
+---
 
-Set it to the full origin URL(s) where your frontend is accessible:
+## Upstream
 
-```bash
-# Single origin
-VK_ALLOWED_ORIGINS=https://vk.example.com
+This is a fork of **[vibe-kanban](https://github.com/BloopAI/vibe-kanban)** by BloopAI (MIT licence).
+All Istari-specific additions are in the `Istari customisations` layer described above and are kept maximally non-invasive to the upstream to ease future rebasing.
 
-# Multiple origins (comma-separated)
-VK_ALLOWED_ORIGINS=https://vk.example.com,https://vk-staging.example.com
-```
+---
 
-### Remote Deployment
-
-When running Vibe Kanban on a remote server (e.g., via systemctl, Docker, or cloud hosting), you can configure your editor to open projects via SSH:
-
-1. **Access via tunnel**: Use Cloudflare Tunnel, ngrok, or similar to expose the web UI
-2. **Configure remote SSH** in Settings → Editor Integration:
-   - Set **Remote SSH Host** to your server hostname or IP
-   - Set **Remote SSH User** to your SSH username (optional)
-3. **Prerequisites**:
-   - SSH access from your local machine to the remote server
-   - SSH keys configured (passwordless authentication)
-   - VSCode Remote-SSH extension
-
-When configured, the "Open in VSCode" buttons will generate URLs like `vscode://vscode-remote/ssh-remote+user@host/path` that open your local editor and connect to the remote server.
-
-See the [documentation](https://vibekanban.com/docs/settings/general) for detailed setup instructions.
+*Built as a prototype — March 2026*

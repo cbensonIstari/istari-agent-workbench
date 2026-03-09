@@ -22,6 +22,13 @@ import {
 } from 'shared/remote-types';
 import { getRandomPresetColor, PRESET_COLORS } from '@/shared/lib/colors';
 import { ColorPicker } from '@/shared/components/ui-new/containers/ColorPickerContainer';
+import {
+  useClassificationStore,
+  CLASSIFICATION_CONFIG,
+  CLASSIFICATION_LEVELS,
+  type ClassificationLevel,
+} from '@/shared/stores/useClassificationStore';
+import { LockSimpleIcon } from '@phosphor-icons/react';
 
 export type CreateRemoteProjectDialogProps = {
   organizationId: string;
@@ -41,6 +48,12 @@ const CreateRemoteProjectDialogImpl = create<CreateRemoteProjectDialogProps>(
     const [error, setError] = useState<string | null>(null);
     const [isCreating, setIsCreating] = useState(false);
 
+    // Classification state — pre-populate from global store
+    const { level: globalLevel, setLevel: setGlobalLevel } =
+      useClassificationStore();
+    const [classification, setClassification] =
+      useState<ClassificationLevel>(globalLevel);
+
     const params = useMemo(
       () => ({ organization_id: organizationId }),
       [organizationId]
@@ -57,8 +70,9 @@ const CreateRemoteProjectDialogImpl = create<CreateRemoteProjectDialogProps>(
         setColor(getRandomPresetColor());
         setError(null);
         setIsCreating(false);
+        setClassification(globalLevel);
       }
-    }, [modal.visible]);
+    }, [modal.visible, globalLevel]);
 
     useEffect(() => {
       if (syncError) {
@@ -86,6 +100,9 @@ const CreateRemoteProjectDialogImpl = create<CreateRemoteProjectDialogProps>(
 
       setError(null);
       setIsCreating(true);
+
+      // Persist the chosen classification level globally
+      setGlobalLevel(classification);
 
       try {
         const { data: project, persisted } = insert({
@@ -128,6 +145,8 @@ const CreateRemoteProjectDialogImpl = create<CreateRemoteProjectDialogProps>(
         void handleCreate();
       }
     };
+
+    const selectedClassConfig = CLASSIFICATION_CONFIG[classification];
 
     return (
       <Dialog open={modal.visible} onOpenChange={handleOpenChange}>
@@ -187,6 +206,41 @@ const CreateRemoteProjectDialogImpl = create<CreateRemoteProjectDialogProps>(
                   />
                 </ColorPicker>
               </div>
+            </div>
+
+            {/* Classification level selector */}
+            <div className="space-y-2">
+              <Label className="flex items-center gap-1.5">
+                <LockSimpleIcon className="h-3.5 w-3.5" weight="fill" />
+                Classification Level
+              </Label>
+              <div className="flex gap-2">
+                {CLASSIFICATION_LEVELS.map((lvl: ClassificationLevel) => {
+                  const c = CLASSIFICATION_CONFIG[lvl];
+                  const isSelected = lvl === classification;
+                  return (
+                    <button
+                      key={lvl}
+                      type="button"
+                      onClick={() => setClassification(lvl)}
+                      disabled={isCreating}
+                      className="flex-1 py-1.5 px-2 rounded text-[10px] font-bold tracking-wider uppercase transition-all border-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                      style={{
+                        backgroundColor: isSelected ? c.bgColor : 'transparent',
+                        color: isSelected ? c.textColor : c.bgColor,
+                        borderColor: c.bgColor,
+                        opacity: isSelected ? 1 : 0.6,
+                      }}
+                    >
+                      {c.shortLabel}
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="text-xs text-muted-foreground">
+                {selectedClassConfig.label} — sets the classification for this
+                project's sessions and agent prompts.
+              </p>
             </div>
 
             {error && (
